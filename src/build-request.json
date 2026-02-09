@@ -1,0 +1,111 @@
+{
+  "kind": "build_request",
+  "title": "Romantic Valentine proposal page with evasive No button and meme reveal",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Build a single-page romantic Valentine prompt UI that asks the user to \"Be my Valentine?\" and presents exactly two options: \"Yes\" and \"No\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "The page should be simple, romantic-themed and have only one purpose: to ask her to be my Valentine. There should be two options: Yes or No."
+        ]
+      },
+      "acceptanceCriteria": [
+        "On load, the page shows a clear Valentine question and two visible buttons labeled \"Yes\" and \"No\".",
+        "There are no additional unrelated UI sections (single-purpose page)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement evasive behavior for the \"No\" option: when the pointer hovers over (or touches) the \"No\" button, it moves to a new position within the visible viewport/container so it is difficult/impossible to click.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "When she hovers her cursor over No, it should move away so she cannot click it, forcing her to click only on Yes."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hovering over the \"No\" button causes it to reposition immediately.",
+        "The \"No\" button never moves off-screen; it remains fully visible and reachable by the pointer.",
+        "The behavior works on both desktop (mouse hover) and mobile (touch interaction via touchstart/pointer events)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "When the user clicks \"Yes\", switch the UI to a success state that displays a meme image and the text \"Good choice\" (as user-facing copy).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "When she clicks Yes, show her a meme image telling her \"Good choice\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking \"Yes\" replaces (or clearly transitions from) the question view to a confirmation view.",
+        "The confirmation view includes the exact text \"Good choice\" and shows the meme image asset.",
+        "After clicking \"Yes\", the \"No\" interaction is no longer relevant/visible (either hidden or disabled as part of the success state)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a consistent romantic theme using a pink and white color scheme, with responsive layout and accessible contrast/typography suitable for a surprise greeting page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "The page should be themed romantically with a pink and white color scheme"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Primary UI uses a pink/white palette consistently across background, buttons, and text.",
+        "Layout works on common mobile and desktop viewport sizes without overflow or clipped controls.",
+        "Buttons have clear hover/focus states and readable text."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add the generated meme image as a static frontend asset and reference it directly from the UI (do not serve the image via the backend). Place it under frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "show her a meme image"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The meme image file exists under frontend/public/assets/generated and is loaded by the frontend via a static path.",
+        "No backend endpoints are added for image delivery."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for all user-facing text.",
+    "Do not edit any files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui (compose them as-is if needed).",
+    "Keep the app single-page and self-contained; no third-party services or external databases."
+  ],
+  "nonGoals": [
+    "User accounts or authentication flows (including Internet Identity).",
+    "Saving results or analytics/persistence.",
+    "Multi-page routing or additional site sections beyond the Valentine prompt and success view."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Romantic meme-style image with the text \"Good choice\" (valentine-good-choice-meme.dim_1200x900.png)"
+    ],
+    "edits": []
+  }
+}

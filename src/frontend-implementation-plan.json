@@ -1,0 +1,95 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine single-page prompt with evasive No and meme success reveal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a single-purpose Valentine prompt view asking \"Be my Valentine?\" with exactly two options: \"Yes\" and \"No\".",
+      "acceptanceCriteria": [
+        "On load, the page shows a clear Valentine question and two visible buttons labeled \"Yes\" and \"No\".",
+        "There are no additional unrelated UI sections (single-purpose page)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Implement the single-page React UI with the prompt text \"Be my Valentine?\" and exactly two buttons labeled \"Yes\" and \"No\", ensuring no other unrelated sections are rendered."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Make the \"No\" button evade pointer/touch interactions by moving within the visible container/viewport while staying fully visible.",
+      "acceptanceCriteria": [
+        "Hovering over the \"No\" button causes it to reposition immediately.",
+        "The \"No\" button never moves off-screen; it remains fully visible and reachable by the pointer.",
+        "The behavior works on both desktop (mouse hover) and mobile (touch interaction via touchstart/pointer events)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add evasive behavior for the \"No\" button using pointer events (e.g., pointerenter/pointerdown) to compute a new random position constrained to the visible container bounds so the button remains fully on-screen and the interaction works on desktop and mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "On \"Yes\" click, switch to a success state that shows the meme image and the exact text \"Good choice\" and removes the \"No\" interaction from view.",
+      "acceptanceCriteria": [
+        "Clicking \"Yes\" replaces (or clearly transitions from) the question view to a confirmation view.",
+        "The confirmation view includes the exact text \"Good choice\" and shows the meme image asset.",
+        "After clicking \"Yes\", the \"No\" interaction is no longer relevant/visible (either hidden or disabled as part of the success state)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Introduce UI state that toggles from the question view to a success/confirmation view on \"Yes\" click; render the exact text \"Good choice\" and the meme image, and ensure the \"No\" button is not shown/interactive in the success state."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a consistent romantic pink/white theme with responsive layout and accessible typography and focus/hover states.",
+      "acceptanceCriteria": [
+        "Primary UI uses a pink/white palette consistently across background, buttons, and text.",
+        "Layout works on common mobile and desktop viewport sizes without overflow or clipped controls.",
+        "Buttons have clear hover/focus states and readable text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global styling (Tailwind base + CSS variables or utility-friendly defaults) to establish a pink/white romantic theme, accessible typography, and consistent focus ring styling across interactive elements."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply responsive layout and romantic-themed styling (pink/white palette, spacing, and clear focus/hover states) to the prompt and success views so controls do not overflow or clip on mobile/desktop."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add the generated meme image as a static asset under frontend/public/assets/generated and reference it directly from the UI.",
+      "acceptanceCriteria": [
+        "The meme image file exists under frontend/public/assets/generated and is loaded by the frontend via a static path.",
+        "No backend endpoints are added for image delivery."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/valentine-good-choice-meme.dim_1200x900.png",
+          "operation": "create",
+          "description": "Add the generated static meme image asset at the exact path frontend/public/assets/generated/valentine-good-choice-meme.dim_1200x900.png for direct frontend loading (no backend involvement)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Reference the static meme image via its public path (frontend/public/assets/generated/valentine-good-choice-meme.dim_1200x900.png) within the success view so it loads as a static asset."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-single-page-romantic-valentine-prompt-ui-that-asks-the-user-to-be-my-valentine-and-presents-exactly-two-options-yes-and-no",
+      "featureTitle": "Build a single-page romantic Valentine prompt UI that asks the user to \"Be my Valentine?\" and presents exactly two options: \"Yes\" and \"No\".",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-evasive-behavior-for-the-no-option-when-the-pointer-hovers-over-or-touches-the-no-button-it-moves-to-a-new-position-within-the-visible-viewport-container-so-it-is-difficult-impossible-to-click",
+      "featureTitle": "Implement evasive behavior for the \"No\" option: when the pointer hovers over (or touches) the \"No\" button, it moves to a new position within the visible viewport/container so it is difficult/impossible to click.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-when-the-user-clicks-yes-switch-the-ui-to-a-success-state-that-displays-a-meme-image-and-the-text-good-choice-as-user-facing-copy",
+      "featureTitle": "When the user clicks \"Yes\", switch the UI to a success state that displays a meme image and the text \"Good choice\" (as user-facing copy).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-consistent-romantic-theme-using-a-pink-and-white-color-scheme-with-responsive-layout-and-accessible-contrast-typography-suitable-for-a-surprise-greeting-page",
+      "featureTitle": "Apply a consistent romantic theme using a pink and white color scheme, with responsive layout and accessible contrast/typography suitable for a surprise greeting page.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-generated-meme-image-as-a-static-frontend-asset-and-reference-it-directly-from-the-ui-do-not-serve-the-image-via-the-backend-place-it-under-frontend-public-assets-generated",
+      "featureTitle": "Add the generated meme image as a static frontend asset and reference it directly from the UI (do not serve the image via the backend). Place it under frontend/public/assets/generated.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

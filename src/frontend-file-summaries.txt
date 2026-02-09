@@ -1,0 +1,5 @@
+{
+  "frontend/src/App.tsx": "Single-page Valentine's proposal component with state management for accepted status, evasive \"No\" button positioning logic using pointer events, and conditional rendering for question view vs success view with meme image.",
+  "frontend/src/index.css": "Global styles with romantic pink/white OKLCH color system for both light and dark modes, custom CSS variables for romantic theme colors, and custom animations for fade-in and slide-in effects.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with romantic color palette (primary, accent, light, lighter, dark) mapped to CSS variables for consistent theming throughout the application."
+}
